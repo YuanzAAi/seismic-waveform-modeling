@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seismic-waveform-modeling"
+version = "0.1.0"
+description = "Mechanism-guided seismic waveform features and event-aware classical machine learning"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=1.5",
+  "scikit-learn>=1.6",
+  "EMD-signal==1.10.0",
+  "PyWavelets>=1.4",
+  "matplotlib>=3.7",
+  "joblib>=1.2",
+  "threadpoolctl>=2.2",
+  "packaging>=23",
+  "xlrd==2.0.2",
+  "openpyxl>=3.1",
+  "ipython>=8",
+  "ipykernel>=6",
+  "nbformat>=5.7",
+  "nbclient>=0.5.13",
+  "nbconvert>=6.5.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

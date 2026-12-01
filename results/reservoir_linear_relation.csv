@@ -1,0 +1,11 @@
+feature,coefficient
+numeric__log_depth_m,0.0021324927340076057
+numeric__log_volume_m3,0.009676733673294139
+numeric__tectonic_intensity,1.2299374494492192
+numeric__low_intensity,-0.232584281963701
+categorical__fault_type_正断,0.02314498138898601
+categorical__fault_type_走滑,0.005454253120321241
+categorical__fault_type_逆断,-0.02859923450936458
+categorical__rock_type_变质岩,-0.012824461329620993
+categorical__rock_type_岩浆岩,0.018090951696611846
+categorical__rock_type_沉积岩,-0.00526649036707422

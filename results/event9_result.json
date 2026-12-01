@@ -1,0 +1,45 @@
+{
+  "prediction": 6.221043339238052,
+  "rounded_prediction": 6.2,
+  "lower_90": 3.9188869876710597,
+  "upper_90": 8.17177597135006,
+  "station_prediction_std": 0.6060760545074273,
+  "model": "stationwise_median_SVM_LSSVM_RF",
+  "members": [
+    {
+      "features": "General",
+      "model": "SVM",
+      "amplitude_scale": "log",
+      "parameters": {
+        "C": 100.0,
+        "gamma": 0.1
+      },
+      "inner_event_MAE": 0.6969457089708168
+    },
+    {
+      "features": "Spectrum",
+      "model": "LS-SVM",
+      "amplitude_scale": "identity",
+      "parameters": {
+        "C": 1000.0,
+        "gamma": 0.1
+      },
+      "inner_event_MAE": 0.6728659985731092
+    },
+    {
+      "features": "Combined",
+      "model": "RF",
+      "amplitude_scale": "log",
+      "parameters": {
+        "max_features": 1.0,
+        "min_samples_leaf": 7
+      },
+      "inner_event_MAE": 0.8329583054434364
+    }
+  ],
+  "method": "whole_event_bootstrap_with_nested_event_residuals",
+  "bootstrap_draws": 300,
+  "known_event_coverage": 0.8571428571428571,
+  "known_station_coverage": 0.9285714285714286,
+  "known_event_count": 7
+}

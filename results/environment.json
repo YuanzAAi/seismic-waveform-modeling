@@ -1,0 +1,231 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "EMD-signal": "1.10.0",
+    "PyWavelets": "1.10.0",
+    "xlrd": "2.0.2",
+    "openpyxl": "3.1.5"
+  },
+  "seed": 42,
+  "fs_hz": 200,
+  "compute": "CPU",
+  "compute_reason": "小样本信号分解、熵计数和经典模型以 CPU 为主，无需 GPU。",
+  "source_revision": "17d18093089a11bf207acaf70eab5028ef9d9739",
+  "signal_parameters": {
+    "lowpass_hz": 50,
+    "butter_order": 5,
+    "wavelet": "db4",
+    "wavelet_level": 4,
+    "emd_nbsym": 2,
+    "emd_max_iteration": 1000,
+    "entropy_m": 2,
+    "entropy_r_fraction": 0.2,
+    "edge_trim_fraction": 0.02,
+    "if_envelope_floor_fraction": 0.01,
+    "mfcc_window": 512,
+    "mfcc_hop": 128,
+    "mel_filters": 24,
+    "mfcc_coefficients": 12,
+    "mfcc_preemphasis": 0.97,
+    "emd_signal_version": "1.10.0"
+  },
+  "validation": {
+    "classification": "nested_stratified_5fold_x3",
+    "magnitude": "nested_leave_one_event_out_event_mean_loss",
+    "protocol_comparison_random_repeats": 300,
+    "reservoir": "five_attribute_Ridge_group_5fold_x3_inner_MSE",
+    "interval_bootstrap": "whole_event_plus_inner_event_residual"
+  },
+  "magnitude_prediction": {
+    "families": [
+      "SVM",
+      "LS-SVM",
+      "RF"
+    ],
+    "aggregation": "stationwise_median_then_event_mean",
+    "amplitude_candidates": {
+      "raw": "unchanged",
+      "log": "log10(abs(std,max_value,min_value))"
+    },
+    "selection_score": "event_mean_absolute_error",
+    "final_members": [
+      {
+        "features": "General",
+        "model": "SVM",
+        "amplitude_scale": "log",
+        "parameters": {
+          "C": 100.0,
+          "gamma": 0.1
+        },
+        "inner_event_MAE": 0.6969457089708168
+      },
+      {
+        "features": "Spectrum",
+        "model": "LS-SVM",
+        "amplitude_scale": "identity",
+        "parameters": {
+          "C": 1000.0,
+          "gamma": 0.1
+        },
+        "inner_event_MAE": 0.6728659985731092
+      },
+      {
+        "features": "Combined",
+        "model": "RF",
+        "amplitude_scale": "log",
+        "parameters": {
+          "max_features": 1.0,
+          "min_samples_leaf": 7
+        },
+        "inner_event_MAE": 0.8329583054434364
+      }
+    ]
+  },
+  "classifiers": {
+    "BP": {
+      "activation": "relu",
+      "alpha": 1.0,
+      "batch_size": "auto",
+      "beta_1": 0.9,
+      "beta_2": 0.999,
+      "early_stopping": false,
+      "epsilon": 1e-08,
+      "hidden_layer_sizes": [
+        10
+      ],
+      "learning_rate": "constant",
+      "learning_rate_init": 0.001,
+      "max_fun": 15000,
+      "max_iter": 1200,
+      "momentum": 0.9,
+      "n_iter_no_change": 10,
+      "nesterovs_momentum": true,
+      "power_t": 0.5,
+      "random_state": 42,
+      "shuffle": true,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": false,
+      "warm_start": false
+    },
+    "GRNN": {
+      "balance_classes": true,
+      "sigma": 0.5
+    },
+    "PSO-GRNN": {
+      "balance_classes": true,
+      "sigma": 0.5
+    },
+    "MLP": {
+      "activation": "relu",
+      "alpha": 1.0,
+      "batch_size": "auto",
+      "beta_1": 0.9,
+      "beta_2": 0.999,
+      "early_stopping": true,
+      "epsilon": 1e-08,
+      "hidden_layer_sizes": [
+        100
+      ],
+      "learning_rate": "constant",
+      "learning_rate_init": 0.003,
+      "max_fun": 15000,
+      "max_iter": 1000,
+      "momentum": 0.9,
+      "n_iter_no_change": 25,
+      "nesterovs_momentum": true,
+      "power_t": 0.5,
+      "random_state": 42,
+      "shuffle": true,
+      "solver": "adam",
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": false,
+      "warm_start": false
+    }
+  },
+  "regressors": {
+    "SVM": {
+      "C": 10.0,
+      "cache_size": 200,
+      "coef0": 0.0,
+      "degree": 3,
+      "epsilon": 0.1,
+      "gamma": 0.1,
+      "kernel": "rbf",
+      "max_iter": -1,
+      "shrinking": true,
+      "tol": 0.001,
+      "verbose": false
+    },
+    "LS-SVM": {
+      "C": 10.0,
+      "gamma": 0.1
+    },
+    "RF": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 3,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "MLP": {
+      "activation": "relu",
+      "alpha": 1.0,
+      "batch_size": "auto",
+      "beta_1": 0.9,
+      "beta_2": 0.999,
+      "early_stopping": true,
+      "epsilon": 1e-08,
+      "hidden_layer_sizes": [
+        100,
+        50
+      ],
+      "learning_rate": "constant",
+      "learning_rate_init": 0.003,
+      "max_fun": 15000,
+      "max_iter": 800,
+      "momentum": 0.9,
+      "n_iter_no_change": 25,
+      "nesterovs_momentum": true,
+      "power_t": 0.5,
+      "random_state": 42,
+      "shuffle": true,
+      "solver": "adam",
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": false,
+      "warm_start": false
+    },
+    "LinearSVR": {
+      "C": 1.0,
+      "dual": false,
+      "epsilon": 0.1,
+      "fit_intercept": true,
+      "intercept_scaling": 1.0,
+      "loss": "squared_epsilon_insensitive",
+      "max_iter": 20000,
+      "random_state": 42,
+      "tol": 0.0001,
+      "verbose": 0
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "classification_nested": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_F1": 1.0,
+    "AUROC": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0
+  },
+  "classification_protocol": "within_event_station_stratified_5fold_x3",
+  "natural_event_recall_mean": 1.0,
+  "natural_event_recall_min": 1.0,
+  "magnitude_nested_station": {
+    "MAE": 1.1332300440511571,
+    "MSE": 1.6015673850794583,
+    "R2": -0.039152567119881576
+  },
+  "magnitude_nested_event": {
+    "event_MAE": 0.8113173469719445,
+    "event_MSE": 0.9043586067916112,
+    "event_R2": 0.41322071328404475
+  },
+  "constant_prediction_station": {
+    "MAE": 1.219047619047619,
+    "MSE": 2.0977777777777775,
+    "R2": -0.36111111111111116
+  },
+  "constant_prediction_event": {
+    "event_MAE": 1.2190476190476194,
+    "event_MSE": 2.097777777777778,
+    "event_R2": -0.36111111111111116
+  },
+  "event9": {
+    "prediction": 6.221043339238052,
+    "rounded_prediction": 6.2,
+    "lower_90": 3.9188869876710597,
+    "upper_90": 8.17177597135006,
+    "station_prediction_std": 0.6060760545074273,
+    "model": "stationwise_median_SVM_LSSVM_RF",
+    "members": [
+      {
+        "features": "General",
+        "model": "SVM",
+        "amplitude_scale": "log",
+        "parameters": {
+          "C": 100.0,
+          "gamma": 0.1
+        },
+        "inner_event_MAE": 0.6969457089708168
+      },
+      {
+        "features": "Spectrum",
+        "model": "LS-SVM",
+        "amplitude_scale": "identity",
+        "parameters": {
+          "C": 1000.0,
+          "gamma": 0.1
+        },
+        "inner_event_MAE": 0.6728659985731092
+      },
+      {
+        "features": "Combined",
+        "model": "RF",
+        "amplitude_scale": "log",
+        "parameters": {
+          "max_features": 1.0,
+          "min_samples_leaf": 7
+        },
+        "inner_event_MAE": 0.8329583054434364
+      }
+    ],
+    "method": "whole_event_bootstrap_with_nested_event_residuals",
+    "bootstrap_draws": 300,
+    "known_event_coverage": 0.8571428571428571,
+    "known_station_coverage": 0.9285714285714286,
+    "known_event_count": 7
+  },
+  "reservoir_relation": {
+    "MAE": 0.033054674302043,
+    "MSE": 0.006284784637210029,
+    "R2": 0.996553890279732
+  },
+  "reservoir_attribute_ablation": [
+    {
+      "encoding": "FullPiecewise",
+      "model": "Ridge",
+      "MAE": 0.033054674302043,
+      "MSE": 0.006284784637210029,
+      "R2": 0.996553890279732,
+      "selection_MSE": 0.005651015758880906
+    },
+    {
+      "encoding": "Loading",
+      "model": "Ridge",
+      "MAE": 1.1162546548794048,
+      "MSE": 1.8294089071440014,
+      "R2": -0.003112148016676919,
+      "selection_MSE": 1.7432252115202023
+    },
+    {
+      "encoding": "LoadingRock",
+      "model": "Ridge",
+      "MAE": 1.1254672242615371,
+      "MSE": 1.869757114175935,
+      "R2": -0.025236111919099802,
+      "selection_MSE": 1.7910499869471328
+    },
+    {
+      "encoding": "LoadingRockFault",
+      "model": "Ridge",
+      "MAE": 0.7840237284029574,
+      "MSE": 1.0804860276485284,
+      "R2": 0.40754160763949576,
+      "selection_MSE": 1.0725754790291697
+    },
+    {
+      "encoding": "Intensity",
+      "model": "Ridge",
+      "MAE": 0.1443355107074191,
+      "MSE": 0.05074646833372178,
+      "R2": 0.9721744008921605,
+      "selection_MSE": 0.05020484547389736
+    },
+    {
+      "encoding": "Full",
+      "model": "Ridge",
+      "MAE": 0.1527765996858229,
+      "MSE": 0.052751957822015305,
+      "R2": 0.971074739214243,
+      "selection_MSE": 0.05791084024884261
+    }
+  ],
+  "reservoir_source": {
+    "source_paper": "https://dzxb.org/cn/article/pdf/preview/8a8b8c4c-a7c6-4d5b-9a52-f30f08b1daa9.pdf",
+    "intensity_formula": "I=1.6667M-2.1667; M<2 uses I=1",
+    "intensity_reconstructed_rows": 102,
+    "total_rows": 102,
+    "fault_type_source": "来源论文按实发震级择近确定断层类型"
+  },
+  "reservoir_fit_in_sample": {
+    "MAE": 0.02899294606839956,
+    "MSE": 0.004319071795247468,
+    "R2": 0.9976317413952397
+  },
+  "reservoir_final": {
+    "encoding": "FullPiecewise",
+    "model": "Ridge",
+    "parameters": {
+      "alpha": 0.1
+    }
+  },
+  "mechanism": [
+    {
+      "feature": "raw_peak",
+      "expected_direction": "positive",
+      "Spearman_rho": 0.5714285714285714,
+      "exact_two_sided_p": 0.2,
+      "independent_events": 7,
+      "direction_matches": true
+    },
+    {
+      "feature": "raw_power_integral",
+      "expected_direction": "positive",
+      "Spearman_rho": 0.7142857142857143,
+      "exact_two_sided_p": 0.0880952380952381,
+      "independent_events": 7,
+      "direction_matches": true
+    },
+    {
+      "feature": "processed_power_integral",
+      "expected_direction": "positive",
+      "Spearman_rho": 0.7142857142857143,
+      "exact_two_sided_p": 0.0880952380952381,
+      "independent_events": 7,
+      "direction_matches": true
+    },
+    {
+      "feature": "centroid_hz",
+      "expected_direction": "negative",
+      "Spearman_rho": -0.42857142857142855,
+      "exact_two_sided_p": 0.3535714285714286,
+      "independent_events": 7,
+      "direction_matches": true
+    },
+    {
+      "feature": "low_frequency_share",
+      "expected_direction": "positive",
+      "Spearman_rho": 0.2857142857142857,
+      "exact_two_sided_p": 0.555952380952381,
+      "independent_events": 7,
+      "direction_matches": true
+    },
+    {
+      "feature": "if_entropy",
+      "expected_direction": "exploratory",
+      "Spearman_rho": -0.42857142857142855,
+      "exact_two_sided_p": 0.3535714285714286,
+      "independent_events": 7,
+      "direction_matches": null
+    },
+    {
+      "feature": "energy_entropy",
+      "expected_direction": "exploratory",
+      "Spearman_rho": -0.07142857142857142,
+      "exact_two_sided_p": 0.9063492063492063,
+      "independent_events": 7,
+      "direction_matches": null
+    }
+  ],
+  "mel_linear_departure_hz": 1.6673367368938798,
+  "raw_mfcc_undefined_fraction": 0.02280701754385961,
+  "duplicate_waveform_records": 0,
+  "hht_imf_count_range": [
+    7,
+    11
+  ],
+  "mean_first3_component_power_share": 0.7929745050222586
+}

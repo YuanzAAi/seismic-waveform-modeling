@@ -1,0 +1,8 @@
+feature,expected_direction,Spearman_rho,exact_two_sided_p,independent_events,direction_matches
+raw_peak,positive,0.5714285714285714,0.2,7,True
+raw_power_integral,positive,0.7142857142857143,0.0880952380952381,7,True
+processed_power_integral,positive,0.7142857142857143,0.0880952380952381,7,True
+centroid_hz,negative,-0.42857142857142855,0.3535714285714286,7,True
+low_frequency_share,positive,0.2857142857142857,0.555952380952381,7,True
+if_entropy,exploratory,-0.42857142857142855,0.3535714285714286,7,
+energy_entropy,exploratory,-0.07142857142857142,0.9063492063492063,7,
