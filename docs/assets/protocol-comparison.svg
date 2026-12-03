@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
 <style>.sans{font-family:"PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;}.mono{font-family:"JetBrains Mono", "Cascadia Mono", Consolas, monospace;font-variant-numeric:tabular-nums;}</style>
 <rect width="960" height="470" rx="16" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="1"/>
-<text x="36" y="40" class="sans" font-size="18" font-weight="700" fill="#222938">评估划分对照：随机台站拆分 vs. 留一事件验证</text>
-<text x="36" y="62" class="sans" font-size="12.5" fill="#5E6B7E">固定联合特征（Combined, raw）与固定参数，单独测量划分方式造成的台站级 MSE 差异</text>
+<text x="36" y="40" class="sans" font-size="18" font-weight="700" fill="#222938">评估划分对照：随机划分与留一事件验证</text>
+<text x="36" y="62" class="sans" font-size="12.5" fill="#5E6B7E">固定联合特征、原始幅值与模型参数，比较数据划分方式对台站均方误差的影响</text>
 <rect x="36" y="86" width="308" height="348" rx="12" fill="#F7F9FC" stroke="#E3E8F0"/>
-<text x="54" y="110" class="sans" font-size="12.5" font-weight="700" fill="#222938">随机 80/20 切分（同事件跨两侧）</text>
-<text x="54" y="126" class="sans" font-size="11" fill="#5E6B7E">7 事件 × 20 台站：每个事件均有台站落入测试</text>
+<text x="54" y="110" class="sans" font-size="12.5" font-weight="700" fill="#222938">随机 80/20 划分示意</text>
+<text x="54" y="126" class="sans" font-size="11" fill="#5E6B7E">同一事件的台站记录分别进入训练集和测试集</text>
 <text x="54" y="146" class="mono" font-size="9.5" fill="#5E6B7E">E1</text>
 <rect x="76.0" y="138" width="9.5" height="9.5" rx="3.5" fill="#DCE3EC"/>
 <rect x="88.2" y="138" width="9.5" height="9.5" rx="3.5" fill="#DCE3EC"/>
@@ -154,8 +154,8 @@
 <rect x="295.6" y="222" width="9.5" height="9.5" rx="3.5" fill="#DCE3EC"/>
 <rect x="307.8" y="222" width="9.5" height="9.5" rx="3.5" fill="#DCE3EC"/>
 <line x1="54" y1="250" x2="326" y2="250" stroke="#E3E8F0"/>
-<text x="54" y="274" class="sans" font-size="12.5" font-weight="700" fill="#4C6E96">留一事件 LOEO（整事件完全隔离）</text>
-<text x="54" y="290" class="sans" font-size="11" fill="#5E6B7E">6 个训练事件（120 条）→ 1 个未见事件（20 条）</text>
+<text x="54" y="274" class="sans" font-size="12.5" font-weight="700" fill="#4C6E96">留一事件验证（LOEO）</text>
+<text x="54" y="290" class="sans" font-size="11" fill="#5E6B7E">120 条训练记录；20 条测试记录来自一个留出事件</text>
 <text x="54" y="310" class="mono" font-size="9.5" font-weight="400" fill="#5E6B7E">E1</text>
 <rect x="76.0" y="302" width="9.5" height="9.5" rx="3.5" fill="#DCE2E8"/>
 <rect x="88.2" y="302" width="9.5" height="9.5" rx="3.5" fill="#DCE2E8"/>
@@ -339,7 +339,7 @@
 <circle cx="546.4" cy="224" r="4.5" fill="#4C6E96"/>
 <text x="556.4" y="228" class="mono" font-size="11" fill="#445063">0.836 → 1.862</text>
 <text x="890" y="228" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#4C6E96">2.23×</text>
-<text x="454" y="278" text-anchor="end" class="sans" font-size="12" font-weight="500" fill="#445063">SVM</text>
+<text x="454" y="278" text-anchor="end" class="sans" font-size="12" font-weight="500" fill="#445063">SVR</text>
 <line x1="503.3" y1="274" x2="546.5" y2="274" stroke="#4C6E96" stroke-width="2.0" opacity="0.72"/>
 <circle cx="503.3" cy="274" r="4.5" fill="#FFFFFF" stroke="#AEB8C6" stroke-width="2"/>
 <circle cx="546.5" cy="274" r="4.5" fill="#4C6E96"/>

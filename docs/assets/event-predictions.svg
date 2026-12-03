@@ -2,7 +2,7 @@
 <style>.sans{font-family:"PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;}.mono{font-family:"JetBrains Mono", "Cascadia Mono", Consolas, monospace;font-variant-numeric:tabular-nums;}</style>
 <rect width="960" height="560" rx="16" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="1"/>
 <text x="36" y="40" class="sans" font-size="18" font-weight="700" fill="#222938">逐事件预测均值、台站分布与 90% 经验预测区间</text>
-<text x="36" y="62" class="sans" font-size="12.5" fill="#5E6B7E">三模型台站中位数融合（SVM / LS-SVM / RF）· 300 次整事件 Bootstrap + 折外残差 · 已知事件覆盖 6/7</text>
+<text x="36" y="62" class="sans" font-size="12.5" fill="#5E6B7E">每台站取三模型预测中位数；按事件重抽样并结合验证残差：留出事件各 200 次，事件 9 为 300 次</text>
 <circle cx="42" cy="88" r="2.8" fill="#4C6E96" opacity="0.35"/>
 <text x="52" y="92" class="sans" font-size="11.5" fill="#5E6B7E">单台站预测 (n=20)</text>
 <line x1="178" y1="88" x2="206" y2="88" stroke="#4C6E96" stroke-width="3" opacity="0.45"/>
@@ -61,7 +61,7 @@
 <line x1="412.8" y1="136" x2="285.0" y2="136" stroke="#C26B5C" stroke-width="1.5" stroke-dasharray="2 2"/>
 <circle cx="412.8" cy="136" r="5.2" fill="#4C6E96" stroke="#FFFFFF" stroke-width="1.5"/>
 <polygon points="285.0,129.8 291.2,136 285.0,142.2 278.8,136" fill="#C26B5C" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="285.0" y="126" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#C26B5C">端点收缩未覆盖</text>
+<text x="285.0" y="126" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#C26B5C">区间未覆盖</text>
 <text x="884" y="140" text-anchor="middle" class="mono" font-size="11.5" fill="#C26B5C">5.83 / 4.2</text>
 <text x="96" y="186" text-anchor="end" class="sans" font-size="12.5" font-weight="600" fill="#222938">事件 2</text>
 <line x1="112" y1="182" x2="804" y2="182" stroke="#F2F5F9" stroke-width="1"/>

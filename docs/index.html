@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="地震波形信号建模：机理特征与跨事件验证。围绕按事件验证、机理幅值表征与异构模型融合区间，展示真实实验证据、完整报告与源码。">
+  <meta name="description" content="地震波形信号建模：信号特征与跨事件验证。介绍跨事件验证、幅值特征与模型融合，提供实验报告、预测结果与源码。">
   <meta name="theme-color" content="#F5F7FA">
-  <title>地震波形信号建模 · 机理特征与跨事件验证</title>
+  <title>地震波形信号建模 · 信号特征与跨事件验证</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
       <nav class="chapter-nav" aria-label="核心章节导航">
         <button type="button" class="nav-pill is-active" data-jump="0"><span>01</span>概览</button>
         <button type="button" class="nav-pill" data-jump="1"><span>02</span>按事件验证</button>
-        <button type="button" class="nav-pill" data-jump="2"><span>03</span>机理与幅值</button>
+        <button type="button" class="nav-pill" data-jump="2"><span>03</span>幅值特征</button>
         <button type="button" class="nav-pill" data-jump="3"><span>04</span>融合与结果</button>
       </nav>
 
@@ -57,9 +57,9 @@
       <div class="chapter-inner hero-layout">
         <div class="hero-head">
           <div class="hero-copy">
-            <p class="kicker"><span class="kicker-num">01 / 04</span>机理特征与跨事件验证</p>
+            <p class="kicker"><span class="kicker-num">01 / 04</span>信号特征与跨事件验证</p>
             <h1 id="h-sec-1" tabindex="-1">地震波形信号建模</h1>
-            <p class="lead">用 <strong>190 条、200 Hz</strong> 地震波形识别震源、估计震级。保留信号幅值，以跨事件实验检验特征，再用模型融合给出预测与区间。</p>
+            <p class="lead">用 <strong>190 条、200 Hz</strong> 地震波形识别震源、估计震级。比较幅值与频谱特征，以跨事件验证评价预测误差，再用模型融合估计震级与预测区间。</p>
             <div class="hero-cta">
               <button type="button" id="heroStartDeck" class="btn-primary">
                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M7.2 5.3v9.4l7.6-4.7-7.6-4.7Z" fill="currentColor"/></svg>
@@ -83,7 +83,7 @@
                   <span class="pulse-dot" aria-hidden="true"></span>
                   从波形到模型 · 示意
                 </span>
-                <span class="stage-meta">fs = 200 Hz · 8,000 pts · 9 Events</span>
+                <span class="stage-meta">采样率 200 Hz · 8,000 采样点 · 9 事件</span>
               </div>
               <div id="chart-hero-pipeline" class="svg-slot"></div>
             </div>
@@ -99,7 +99,7 @@
               </span>
             </div>
             <dd class="kpi-num">190 <span class="kpi-unit">条 / 9 事件</span></dd>
-            <dd class="kpi-sub">7 已知天然（140）· 1 非天然（30）· 事件 9（20）</dd>
+            <dd class="kpi-sub">7 个已知天然事件（140 条）· 1 个非天然事件（30 条）· 事件 9（20 条）</dd>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
@@ -109,27 +109,27 @@
               </span>
             </div>
             <dd class="kpi-num tone-slate-text">2.58<span class="kpi-unit">×</span></dd>
-            <dd class="kpi-sub">固定 Combined+RF+raw：随机 MSE 0.551 → LOEO 1.421</dd>
+            <dd class="kpi-sub">联合特征、原始幅值与随机森林：随机划分均方误差 0.551 → 留一事件 1.421</dd>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
-              <dt>对数幅值消融</dt>
+              <dt>对数幅值实验</dt>
               <span class="kpi-icon tone-clay" aria-hidden="true">
                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none"><path d="M4.5 6.5 9 11l2.8-2.6L15.5 13m0 0h-3.4m3.4 0V9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </div>
             <dd class="kpi-num tone-clay-text">−80.7<span class="kpi-unit">%</span></dd>
-            <dd class="kpi-sub">LinearSVR 联合特征事件 MSE（5.722 → 1.106）</dd>
+            <dd class="kpi-sub">线性支持向量回归：联合特征事件均方误差 5.722 → 1.106</dd>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
-              <dt>融合 MAE 与区间</dt>
+              <dt>事件平均绝对误差</dt>
               <span class="kpi-icon tone-slate" aria-hidden="true">
                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none"><path d="M4 10h12M4 7.5v5M16 7.5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="2.3" fill="currentColor"/></svg>
               </span>
             </div>
             <dd class="kpi-num tone-slate-text">0.811 <span class="kpi-unit">/ −33.4%</span></dd>
-            <dd class="kpi-sub">事件 9 = <strong>6.2</strong> · 90% 区间 <strong>[3.92, 8.17]</strong>（覆盖 6/7）</dd>
+            <dd class="kpi-sub">事件 9 预测 6.2；90% 预测区间 [3.92, 8.17]；留出事件覆盖 6/7</dd>
           </div>
         </dl>
       </div>
@@ -142,12 +142,12 @@
       <div class="chapter-inner">
         <div class="split-layout">
           <div class="col-narrative">
-            <p class="kicker"><span class="kicker-num">02 / 04</span>主线一 · 验证协议</p>
-            <h2 id="h-sec-2" tabindex="-1">预测新地震，测试集就要留出整场事件</h2>
-            <p class="deck-summary">已知震级的每场地震有 20 条台站记录。按记录随机切分，会让同一事件同时出现在训练和测试两侧。</p>
+            <p class="kicker"><span class="kicker-num">02 / 04</span>验证方法</p>
+            <h2 id="h-sec-2" tabindex="-1">以留一事件验证评价新事件预测</h2>
+            <p class="deck-summary">已知震级的每场地震有 20 条台站记录。按记录随机划分时，同一事件的台站记录分别进入训练集和测试集。</p>
             <ul class="key-points">
-              <li><strong>对照结果：</strong>同一组联合特征与随机森林参数，台站 MSE 由随机划分的 <strong>0.551</strong> 变为留一事件的 <strong>1.421（2.58×）</strong>。</li>
-              <li><strong>据此建模：</strong>外层以 120 条训练、20 条测试评价新事件，内层再按事件调参；标准化与幅值尺度随训练折拟合。</li>
+              <li><strong>对照结果：</strong>固定联合特征、原始幅值与随机森林参数，台站均方误差（MSE） 由随机划分的 <strong>0.551</strong> 变为留一事件的 <strong>1.421（2.58×）</strong>。</li>
+              <li><strong>嵌套验证：</strong>外层留出一个事件，以 120 条记录训练、20 条测试。标准化参数在训练折内拟合，原始或对数幅值由内层事件验证选择。</li>
             </ul>
             <div class="inline-meta-links">
               <a class="chip-link" href="https://github.com/YuanzAAi/seismic-waveform-modeling/blob/main/results/protocol_comparison.csv" target="_blank" rel="noopener">protocol_comparison.csv ↗</a>
@@ -160,10 +160,10 @@
               <div class="stage-bar">
                 <div class="seg-tray" role="group" aria-label="划分协议交互切换">
                   <button type="button" class="seg-btn is-active" aria-pressed="true" data-split-mode="random">随机 80/20 切分</button>
-                  <button type="button" class="seg-btn" aria-pressed="false" data-split-mode="loeo">留一事件 LOEO</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-split-mode="loeo">留一事件验证（LOEO）</button>
                 </div>
                 <div class="seg-tray" role="group" aria-label="协议对照模型范围">
-                  <button type="button" class="seg-btn is-active" aria-pressed="true" data-proto-scope="rf">主对照 RF</button>
+                  <button type="button" class="seg-btn is-active" aria-pressed="true" data-proto-scope="rf">随机森林</button>
                   <button type="button" class="seg-btn" aria-pressed="false" data-proto-scope="all">全部 5 模型</button>
                 </div>
               </div>
@@ -171,7 +171,8 @@
                 <div id="chart-split-matrix" class="svg-slot"></div>
                 <div id="chart-protocol-mse" class="svg-slot"></div>
               </div>
-              <p class="figure-caption">随机 80/20（112 训 / 28 测 × 300）与留一事件（120 训 / 20 测）保持完全一致的特征与固定参数，单独隔离划分协议影响。</p>
+              <p class="figure-caption">随机划分使用 112 条训练记录、28 条测试记录，重复 300 次；留一事件验证使用 120 条训练记录、20 条测试记录。固定特征与模型参数，比较数据划分方式对误差的影响。</p>
+              <p class="figure-caption">模型：随机森林（RF）、支持向量回归（SVR）、最小二乘支持向量机（LS-SVM）、多层感知机（MLP）、线性支持向量回归（LinearSVR）。</p>
             </div>
           </div>
         </div>
@@ -182,24 +183,26 @@
               <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true"><path d="M6.8 4.5 11.3 9l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               震源识别结果
             </span>
-            <span class="probe-hint">已见事件分层 100% · 天然事件留出 7/7</span>
+            <span class="probe-hint">类别分层准确率 100% · 留出天然事件召回率 100%</span>
           </summary>
           <div class="probe-body probe-split">
             <div class="probe-text">
-              <p>分类集含 170 条记录：7 个天然事件、1 个非天然事件。分层验证评价已见事件的新台站；天然事件留出另报正类召回。</p>
+              <p>分类集含 7 个天然事件、1 个非天然事件的 170 条记录。按震源类别分层，5 折重复 3 次，每个外层训练集内再以 3 折选择参数。同一事件的记录可出现在训练集与测试集。分类模型包括反向传播神经网络（BP）、广义回归神经网络（GRNN）、粒子群优化广义回归神经网络（PSO-GRNN）与多层感知机（MLP）。</p>
               <ul class="key-points compact">
-                <li><strong>已见事件内分层 5 折 × 3：</strong>联合特征 + BP 准确率与 Macro-F1 均为 <strong>100%</strong>；纯物理频谱 + BP 达 <strong>95.88%（F1 0.930）</strong>；各模型、特征组合的结果见右图。</li>
-                <li><strong>天然事件整事件留出：</strong>逐一留出 7 个天然事件，联合特征 + BP 达成 <strong>7/7（每事件 20/20）全召回</strong>。</li>
+                <li><strong>按震源类别分层验证：</strong>联合特征 + BP 准确率与宏平均 F1 均为 <strong>100%</strong>；频谱特征与过零率 + BP 达 <strong>95.88%（宏平均 F1 为 0.930）</strong>；各模型、特征组合的结果见图表。</li>
+                <li><strong>天然事件整事件留出：</strong>逐一留出 7 个天然事件，联合特征 + BP 对留出的 7 个天然事件，召回率均为 <strong>100%（各 20 条记录均识别正确）</strong>。</li>
               </ul>
               <div class="recall-mini" id="recall-pills"></div>
+              <p class="probe-note">上方划分对照的结果表配置为 <code>Combined + RF + raw</code>，即联合特征、随机森林与原始幅值。结果表中的 <code>SVM</code> 对应 SVR。</p>
             </div>
             <div class="probe-chart">
+              <p class="probe-note">HHT 为希尔伯特–黄变换，MFCC 为梅尔频率倒谱系数；图中分别使用其样本熵特征。</p>
               <div class="probe-bar">
                 <div class="seg-tray" role="group" aria-label="分类指标切换">
-                  <button type="button" class="seg-btn is-active" aria-pressed="true" data-cls-metric="accuracy">Accuracy (%)</button>
-                  <button type="button" class="seg-btn" aria-pressed="false" data-cls-metric="macro_f1">Macro-F1</button>
+                  <button type="button" class="seg-btn is-active" aria-pressed="true" data-cls-metric="accuracy">准确率（%）</button>
+                  <button type="button" class="seg-btn" aria-pressed="false" data-cls-metric="macro_f1">宏平均 F1</button>
                 </div>
-                <span class="stage-meta">8 已见事件内 · 5 折 × 3</span>
+                <span class="stage-meta">按震源类别分层 · 5 折重复 3 次</span>
               </div>
               <div id="chart-classification" class="svg-slot"></div>
             </div>
@@ -211,16 +214,16 @@
     <!-- ============================================================
          SCREEN 03 · PILLAR 2 · PHYSICS-GUIDED AMPLITUDE REPRESENTATION
          ============================================================ -->
-    <section id="sec-3" class="chapter" data-slide="2" data-label="机理指导幅值特征" aria-labelledby="h-sec-3">
+    <section id="sec-3" class="chapter" data-slide="2" data-label="幅值特征比较" aria-labelledby="h-sec-3">
       <div class="chapter-inner">
         <div class="split-layout">
           <div class="col-narrative">
-            <p class="kicker"><span class="kicker-num">03 / 04</span>主线二 · 物理表征</p>
-            <h2 id="h-sec-3" tabindex="-1">对数幅值改善 LinearSVR 的事件预测</h2>
-            <p class="deck-summary">震级采用对数标度，波形幅值也跨数量级变化。保留幅值后，对标准差与正负极值比较原值和 <code>log10(|x|)</code>。</p>
+            <p class="kicker"><span class="kicker-num">03 / 04</span>幅值特征</p>
+            <h2 id="h-sec-3" tabindex="-1">对数幅值改善线性支持向量回归</h2>
+            <p class="deck-summary">从未逐条归一化的去噪波形提取一般统计特征。考虑震级的对数标度，对标准差、最大值与最小值比较原值和 <code>log10(|x|)</code>。</p>
             <ul class="key-points">
-              <li><strong>同折消融：</strong>LinearSVR 的事件 MSE，一般特征 <strong>3.104 → 1.015</strong>，联合特征 <strong>5.722 → 1.106</strong>，分别降低 <strong>67.3% / 80.7%</strong>。</li>
-              <li><strong>按验证选择：</strong>核模型的偏好不同，原值或对数由内层事件验证决定。</li>
+              <li><strong>相同划分下的消融实验：</strong>线性支持向量回归（LinearSVR）的事件 MSE，一般特征 <strong>3.104 → 1.015</strong>，联合特征 <strong>5.722 → 1.106</strong>，分别降低 <strong>67.3% / 80.7%</strong>。</li>
+              <li><strong>幅值选择：</strong>模型对幅值表示的偏好不同，原始或对数幅值由内层事件验证选择。</li>
             </ul>
             <div class="inline-meta-links">
               <a class="chip-link" href="https://github.com/YuanzAAi/seismic-waveform-modeling/blob/main/results/amplitude_ablation.csv" target="_blank" rel="noopener">amplitude_ablation.csv ↗</a>
@@ -235,7 +238,7 @@
                   <button type="button" class="seg-btn" aria-pressed="false" data-amp-mode="all">模型对照</button>
                   <button type="button" class="seg-btn is-active" aria-pressed="true" data-amp-mode="svr">LinearSVR 消融</button>
                 </div>
-                <span class="stage-meta">○ 原值 raw · ● 对数 log</span>
+                <span class="stage-meta">○ 原始幅值 · ● 对数幅值</span>
               </div>
               <div id="chart-amplitude" class="svg-slot"></div>
               <p class="figure-caption">外层留一事件验证，按事件均值计算 MSE；切换“模型对照”查看 5 类模型的幅值尺度偏好。</p>
@@ -249,23 +252,24 @@
               <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true"><path d="M6.8 4.5 11.3 9l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               特征构成与稳定性
             </span>
-            <span class="probe-hint">50 Hz 零相滤波 + db4 小波 · 4 组特征</span>
+            <span class="probe-hint">50 Hz 零相位滤波 + db4 小波 · 4 组特征</span>
           </summary>
           <div class="probe-body">
             <div class="probe-bar">
               <div class="seg-tray" role="tablist" aria-label="特征与稳定性子视图">
                 <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" aria-controls="panel-feat-arch" data-panel="feat-arch">25 维特征构成</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="panel-feat-stability" data-panel="feat-stability">EMD vs CEEMDAN &amp; 样本熵</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="panel-feat-stability" data-panel="feat-stability">分解方法与样本熵稳定性</button>
               </div>
               <span class="stage-meta" id="feat-meta-hint">点击分组查看明细</span>
             </div>
             <div id="panel-feat-arch" class="tab-panel is-active">
+              <p class="probe-note">希尔伯特–黄变换（HHT）提取前 3 个本征模态函数（IMF）的瞬时频率与能量；梅尔频率倒谱系数（MFCC）提供倒谱对照。各序列均计算样本熵。</p>
               <div id="chart-features" class="svg-slot"></div>
               <div id="feature-detail-strip" class="detail-strip"></div>
             </div>
             <div id="panel-feat-stability" class="tab-panel">
+              <p class="probe-note">经验模态分解（EMD）在端点做镜像延拓；与自适应噪声完全集成经验模态分解（CEEMDAN）比较，在 30 dB 信噪比下，CEEMDAN 在 5 条代表波形中的 3 条上，样本熵变化更小。最终使用 EMD。梅尔频率倒谱系数（MFCC）的 570 项样本熵估计中，未平滑时有 13 项无定义；对模板匹配计数加伪计数平滑后，这 13 项均可计算。前缀匹配数为 0 时仍返回缺失值。</p>
               <div id="chart-stability" class="svg-slot"></div>
-              <p class="probe-note">30 dB 噪声扰动下 CEEMDAN 仅 3/5 代表事件熵漂移更小，主流程保留镜像端点 EMD；生产 MFCC 未正则样本熵无定义率 13/570 = 2.28%，经有限匹配率正则化后全部有效。</p>
             </div>
           </div>
         </details>
@@ -279,20 +283,20 @@
       <div class="chapter-inner">
         <div class="split-layout">
           <div class="col-narrative">
-            <p class="kicker"><span class="kicker-num">04 / 04</span>主线三 · 融合与不确定性</p>
+            <p class="kicker"><span class="kicker-num">04 / 04</span>模型融合与预测区间</p>
             <h2 id="h-sec-4" tabindex="-1">融合三类模型，给出震级与预测区间</h2>
-            <p class="deck-summary">SVM、LS-SVM 与随机森林分别选型，先取台站预测中位数，再求事件均值。留一事件 MAE 为 <strong>0.811</strong>，较同折均值参照降低 <strong>33.4%</strong>。</p>
+            <p class="deck-summary">分别选择支持向量回归（SVR）、最小二乘支持向量机（LS-SVM）和随机森林的特征与参数。对每条台站记录取三个模型预测的中位数，再求事件均值；平均绝对误差（MAE）为 <strong>0.811</strong>，较对应训练折的均值预测基线降低 <strong>33.4%</strong>。</p>
 
             <div class="metric-dual-table">
               <table>
                 <caption class="sr-only">最终震级融合模型事件级与台站级指标</caption>
                 <thead>
-                  <tr><th scope="col">评价单位（嵌套 LOEO）</th><th scope="col">MAE</th><th scope="col">MSE</th><th scope="col">R²</th></tr>
+                  <tr><th scope="col">评价单位（嵌套 LOEO）</th><th scope="col">MAE</th><th scope="col">MSE</th><th scope="col"><abbr title="决定系数">R²</abbr></th></tr>
                 </thead>
                 <tbody>
                   <tr class="row-primary"><th scope="row">7 个事件均值</th><td><strong>0.811</strong></td><td>0.904</td><td>0.413</td></tr>
                   <tr><th scope="row">140 条台站记录</th><td>1.133</td><td>1.602</td><td>−0.039</td></tr>
-                  <tr class="row-muted"><th scope="row">同折训练均值参照</th><td>1.219</td><td>2.098</td><td>−0.361</td></tr>
+                  <tr class="row-muted"><th scope="row">训练折均值预测基线</th><td>1.219</td><td>2.098</td><td>−0.361</td></tr>
                 </tbody>
               </table>
             </div>
@@ -301,20 +305,20 @@
               <div class="event9-main">
                 <span class="event9-label">事件 9 估计</span>
                 <strong class="event9-val">6.2</strong>
-                <span class="event9-exact">精确 6.221 · 20 台站 std 0.606</span>
+                <span class="event9-exact">预测值 6.221 · 台站预测标准差 0.606</span>
               </div>
               <div class="event9-interval">
                 <span>90% 经验预测区间</span>
                 <strong>[3.92, 8.17]</strong>
-                <span class="event9-cov">已知事件覆盖 6/7；整事件 bootstrap：留出事件各 200 次，事件 9 为 300 次。</span>
+                <span class="event9-cov">留出事件覆盖 6/7；按事件重抽样并结合验证残差：留出事件各 200 次，事件 9 为 300 次。</span>
               </div>
             </div>
 
             <div class="ensemble-members" aria-label="事件9全量训练内层选定的三个基模型">
-              <span>内层选定：</span>
-              <code>SVM (General·log)</code>
-              <code>LS-SVM (Spectrum)</code>
-              <code>RF (Combined·log)</code>
+              <span>事件 9 所用特征：</span>
+              <code>SVR：一般统计特征（对数幅值）</code>
+              <code>LS-SVM：频谱特征与过零率</code>
+              <code>随机森林：联合特征（对数幅值）</code>
             </div>
           </div>
 
@@ -322,10 +326,10 @@
             <div class="figure-stage">
               <div class="stage-bar">
                 <span class="stage-tag">逐事件预测均值 · 20 台站分布 · 90% 预测区间</span>
-                <span class="stage-meta" id="ev-hover-readout">悬停任意事件查看精确值</span>
+                <span class="stage-meta" id="ev-hover-readout">悬停事件查看详细数值</span>
               </div>
               <div id="chart-predictions" class="svg-slot"></div>
-              <p class="figure-caption">事件 1–7 为严格折外预测（淡点为 20 条单台站预测，实心圆为事件均值，菱形为真值）；事件 9 以全部 7 个已知事件训练并输出经验 90% 预测区间。</p>
+              <p class="figure-caption">事件 1–7 均未参与对应模型的训练。淡点为台站预测，实心圆为事件均值，菱形为已知震级；事件 9 使用全部 7 个已知事件训练。</p>
             </div>
           </div>
         </div>
@@ -336,24 +340,24 @@
               <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true"><path d="M6.8 4.5 11.3 9l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               特征贡献与水库属性关系
             </span>
-            <span class="probe-hint">置换贡献 · Spearman ρ · 水库 0.9966 溯源</span>
+            <span class="probe-hint">置换重要性 · 秩相关 · 水库字段来源</span>
           </summary>
           <div class="probe-body dual-panels">
             <div class="probe-subpanel">
               <div class="probe-bar">
-                <span class="stage-tag">机理回验 · 事件块置换与秩相关</span>
-                <span class="stage-meta">N = 7 · 5/5 方向吻合</span>
+                <span class="stage-tag">特征与震级的关系检验</span>
+                <span class="stage-meta">7 个事件 · 5 项相关方向符合假设</span>
               </div>
               <div id="chart-mechanism" class="svg-slot"></div>
-              <p class="probe-note">std、min_value、kurt 与 0–0.5 Hz 能量占比贡献居前；5 项秩相关方向与特征假设一致（平方积分 ρ = +0.714, p = 0.088），精确排列检验以 7 个事件为独立单位。</p>
+              <p class="probe-note">标准差、最小值、峰度与 0–0.5 Hz 能量占比的置换重要性居前。5 项斯皮尔曼秩相关方向符合特征假设；以 7 个事件作精确双侧排列检验，均未达到 0.05 显著性水平（平方积分 ρ = +0.714，p = 0.088）。</p>
             </div>
             <div class="probe-subpanel">
               <div class="probe-bar">
-                <span class="stage-tag">水库五属性消融与同源审计</span>
-                <span class="stage-meta">102/102 烈度公式复原</span>
+                <span class="stage-tag">水库字段来源分析</span>
+                <span class="stage-meta">102 条烈度均符合震级换算结果</span>
               </div>
               <div id="chart-reservoir" class="svg-slot"></div>
-              <p class="probe-note">仅荷载/岩性时 R² ≤ 0；仅基本烈度的 R² 为 0.972、分段岭回归 0.9966（MAE 0.033）。审计确认 102/102 烈度由目标公式 <code>I = 1.6667M − 2.1667</code>（M&lt;2 取 1）舍入复原，分段模型据此重建给定属性的统计关系。</p>
+              <p class="probe-note">仅使用库深、库容，或再加入岩性时，决定系数 R² ≤ 0；仅基本烈度时 R² 为 0.972，五属性分段岭回归为 0.9966（MAE 0.033）。102 条烈度均与由震级换算并舍入的结果一致：<code>I = 1.6667M − 2.1667</code>（M&lt;2 取 I=1）。原资料的断层类型也依据已知震级选择；模型描述这些给定字段与震级的统计关系。</p>
             </div>
           </div>
         </details>
@@ -365,7 +369,7 @@
             </span>
             <div class="res-body">
               <strong>完整执行报告 <span class="res-arrow" aria-hidden="true">↗</span></strong>
-              <span class="res-desc">真实 Notebook 运行输出与全量图表</span>
+              <span class="res-desc">Notebook 代码、运行结果与图表</span>
             </div>
           </a>
           <a class="res-card" href="https://github.com/YuanzAAi/seismic-waveform-modeling/blob/main/notebooks/seismic_waveform_modeling.ipynb" target="_blank" rel="noopener">
@@ -374,7 +378,7 @@
             </span>
             <div class="res-body">
               <strong>实验 Notebook <span class="res-arrow" aria-hidden="true">↗</span></strong>
-              <span class="res-desc">端到端信号提取、验证与导出</span>
+              <span class="res-desc">信号处理、特征提取、验证与导出</span>
             </div>
           </a>
           <a class="res-card" href="https://github.com/YuanzAAi/seismic-waveform-modeling/tree/main/src" target="_blank" rel="noopener">
@@ -392,7 +396,7 @@
             </span>
             <div class="res-body">
               <strong>全部结果表 <span class="res-arrow" aria-hidden="true">↗</span></strong>
-              <span class="res-desc">消融表、逐条预测、区间与环境</span>
+              <span class="res-desc">消融实验、逐条预测与预测区间</span>
             </div>
           </a>
         </nav>
@@ -402,7 +406,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>地震波形信号建模 · 机理特征与跨事件验证</span>
+      <span>地震波形信号建模 · 信号特征与跨事件验证</span>
       <a href="https://github.com/YuanzAAi/seismic-waveform-modeling" target="_blank" rel="noopener">YuanzAAi / seismic-waveform-modeling ↗</a>
     </div>
   </footer>

@@ -99,15 +99,15 @@
     parts.push(`<circle cx="235" cy="31" r="4" fill="${C.clay}" stroke="#FFFFFF" stroke-width="1.5"/>`);
     parts.push(`<line x1="244" y1="31" x2="262" y2="31" stroke="${C.clayRing}" stroke-width="1.3"/>`);
     parts.push(`<rect x="262" y="20" width="166" height="22" rx="11" fill="${C.claySoft}" stroke="${C.clayRing}"/>`);
-    parts.push(`<text x="345" y="34.5" text-anchor="middle" font-family="${FONT_SANS}" font-size="10.5" font-weight="620" fill="${C.clay}">保留绝对幅值 · 对数标度消融</text>`);
+    parts.push(`<text x="345" y="34.5" text-anchor="middle" font-family="${FONT_SANS}" font-size="10.5" font-weight="620" fill="${C.clay}">一般统计特征比较幅值表示</text>`);
 
-    parts.push(`<text x="594" y="140" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" fill="${C.muted}">50 Hz 零相滤波 + db4 小波 · 0–100 Hz</text>`);
+    parts.push(`<text x="594" y="140" text-anchor="end" font-family="${FONT_MONO}" font-size="9.8" fill="${C.muted}">50 Hz 零相位滤波 + db4 小波 · 0–100 Hz</text>`);
 
     // 3 sleek soft-rounded pillar cards below (clickable to jump to Slides 2, 3, 4!)
     const pillars = [
-      { idx: 1, tag: "主线 01", title: "按事件验证", sub: "固定 RF 差 2.58× · 内外层 LOEO", col: C.accent, soft: C.accentSoft, ring: C.accentRing },
-      { idx: 2, tag: "主线 02", title: "机理与幅值", sub: "LinearSVR MSE 降 67.3%–80.7%", col: C.clay, soft: C.claySoft, ring: C.clayRing },
-      { idx: 3, tag: "主线 03", title: "融合与区间", sub: "MAE 0.811 · 事件 9 = 6.2", col: C.sage, soft: "#EEF5F5", ring: "#D2E4E4" },
+      { idx: 1, tag: "验证方法", title: "按事件验证", sub: "随机森林跨事件误差为 2.58 倍", col: C.accent, soft: C.accentSoft, ring: C.accentRing },
+      { idx: 2, tag: "幅值特征", title: "对数幅值", sub: "线性支持向量回归误差降低", col: C.clay, soft: C.claySoft, ring: C.clayRing },
+      { idx: 3, tag: "模型融合", title: "模型融合与预测区间", sub: "事件平均绝对误差 0.811", col: C.sage, soft: "#EEF5F5", ring: "#D2E4E4" },
     ];
     const pw = 186, gap = 19, sx0 = 12;
     pillars.forEach((pl, i) => {
@@ -156,15 +156,15 @@
     const isRand = splitMode === "random";
 
     parts.push(`<rect x="6" y="6" width="298" height="266" rx="14" fill="${C.recessed}" stroke="${C.rule}"/>`);
-    parts.push(`<text x="20" y="30" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${isRand ? C.clay : C.accent}">${isRand ? "随机切分示意：同事件跨两侧" : "留一事件 LOEO：整事件隔离"}</text>`);
-    parts.push(`<text x="20" y="47" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">${isRand ? "示意 112 条训练 / 28 条测试" : `点选任意行切换留出事件（当前 E${heldEventRow + 1}）`}</text>`);
+    parts.push(`<text x="20" y="30" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${isRand ? C.clay : C.accent}">${isRand ? "随机划分示意：按台站记录划分" : "留一事件验证：留出整个事件"}</text>`);
+    parts.push(`<text x="20" y="47" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">${isRand ? "112 条训练记录 / 28 条测试记录" : `选择测试事件（当前为事件 ${heldEventRow + 1}）`}</text>`);
 
     for (let r = 0; r < 7; r++) {
       const y = 63 + r * 24;
       const isHold = !isRand && r === heldEventRow;
       const interactiveAttrs = isRand
         ? ""
-        : ` role="button" tabindex="0" aria-pressed="${isHold}" aria-label="切换留出测试事件 E${r + 1}"`;
+        : ` role="button" tabindex="0" aria-pressed="${isHold}" aria-label="切换留出测试事件 ${r + 1}"`;
       parts.push(`<g data-hold-row="${r}"${interactiveAttrs} style="cursor:${isRand ? "default" : "pointer"}">`);
       if (isHold) {
         parts.push(`<rect x="14" y="${y - 4}" width="282" height="20" rx="10" fill="${C.accentSoft}" stroke="${C.accentRing}"/>`);
@@ -181,9 +181,9 @@
     }
 
     parts.push(`<rect x="20" y="242" width="10" height="10" rx="3.5" fill="#DCE3EC"/>`);
-    parts.push(`<text x="35" y="250.5" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">训练台站</text>`);
+    parts.push(`<text x="35" y="250.5" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">训练记录</text>`);
     parts.push(`<rect x="102" y="242" width="10" height="10" rx="3.5" fill="${isRand ? C.clay : C.accent}"/>`);
-    parts.push(`<text x="117" y="250.5" font-family="${FONT_SANS}" font-size="10.5" fill="${isRand ? C.clay : C.accent}" font-weight="600">${isRand ? "同事件随机测试台站" : "完整留出测试事件"}</text>`);
+    parts.push(`<text x="117" y="250.5" font-family="${FONT_SANS}" font-size="10.5" fill="${isRand ? C.clay : C.accent}" font-weight="600">${isRand ? "随机选取的测试记录" : "整个留出事件的记录"}</text>`);
 
     el.innerHTML = svgWrap(W, H, parts.join(""));
     if (!isRand) {
@@ -209,8 +209,8 @@
 
     if (protoScope === "rf") {
       const rf = rows.find((r) => r.model === "RF");
-      parts.push(`<text x="16" y="26" font-family="${FONT_SANS}" font-size="13" font-weight="680" fill="${C.ink}">固定随机森林（Combined, raw）</text>`);
-      parts.push(`<text x="16" y="44" font-family="${FONT_SANS}" font-size="11" fill="${C.muted}">固定特征与参数，仅改划分协议的台站级 MSE</text>`);
+      parts.push(`<text x="16" y="26" font-family="${FONT_SANS}" font-size="13" font-weight="680" fill="${C.ink}">随机森林：联合特征、原始幅值</text>`);
+      parts.push(`<text x="16" y="44" font-family="${FONT_SANS}" font-size="11" fill="${C.muted}">固定特征与参数，比较台站均方误差</text>`);
 
       const baseY = 224, maxH = 142, maxV = 1.65;
       const hRand = (rf.random_mse / maxV) * maxH;
@@ -230,13 +230,13 @@
       parts.push(`<rect x="218" y="${(baseY - hLoeo).toFixed(1)}" width="74" height="${hLoeo.toFixed(1)}" rx="10" fill="${C.clay}" opacity="0.88"/>`);
       parts.push(`<text x="255" y="${(baseY - hLoeo - 9).toFixed(1)}" text-anchor="middle" font-family="${FONT_MONO}" font-size="14.5" font-weight="700" fill="${C.clay}">${rf.loeo_mse.toFixed(3)}</text>`);
       parts.push(`<text x="255" y="244" text-anchor="middle" font-family="${FONT_SANS}" font-size="12" font-weight="680" fill="${C.ink}">留一事件 LOEO</text>`);
-      parts.push(`<text x="255" y="260" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" fill="${C.muted}">整事件隔离</text>`);
+      parts.push(`<text x="255" y="260" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" fill="${C.muted}">留出整个事件</text>`);
 
       parts.push(`<path d="M126 ${(baseY - hRand - 28).toFixed(1)} C 154 78, 186 78, 214 ${(baseY - hLoeo + 14).toFixed(1)}" fill="none" stroke="${C.clay}" stroke-width="1.4" stroke-dasharray="3 3"/>`);
       parts.push(`<rect x="148" y="63" width="64" height="24" rx="12" fill="${C.claySoft}" stroke="${C.clayRing}"/>`);
       parts.push(`<text x="180" y="79" text-anchor="middle" font-family="${FONT_MONO}" font-size="12.5" font-weight="700" fill="${C.clay}">${rf.ratio.toFixed(2)}×</text>`);
     } else {
-      parts.push(`<text x="12" y="24" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${C.ink}">Combined + raw 全 5 模型台站 MSE 对照</text>`);
+      parts.push(`<text x="12" y="24" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${C.ink}">联合特征、原始幅值：台站均方误差</text>`);
       parts.push(`<circle cx="16" cy="43" r="4" fill="#FFFFFF" stroke="${C.silver}" stroke-width="2"/><text x="25" y="47" font-family="${FONT_SANS}" font-size="10.5" fill="${C.body}">随机 80/20</text>`);
       parts.push(`<circle cx="100" cy="43" r="4" fill="${C.clay}"/><text x="109" y="47" font-family="${FONT_SANS}" font-size="10.5" font-weight="600" fill="${C.ink}">留一事件 LOEO</text>`);
 
@@ -258,7 +258,7 @@
         if (hero) {
           parts.push(`<rect x="8" y="${y - 16}" width="354" height="32" rx="10" fill="${C.claySoft}" opacity="0.65"/>`);
         }
-        parts.push(`<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="${hero ? "700" : "500"}" fill="${hero ? C.ink : C.body}">${mod}</text>`);
+        parts.push(`<text x="${x0 - 8}" y="${y + 4}" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="${hero ? "700" : "500"}" fill="${hero ? C.ink : C.body}">${mod === "SVM" ? "SVR" : mod}</text>`);
         parts.push(`<line x1="${xr.toFixed(1)}" y1="${y}" x2="${xl.toFixed(1)}" y2="${y}" stroke="${hero ? C.clay : C.accent}" stroke-width="${hero ? 2.8 : 2}" stroke-linecap="round"/>`);
         parts.push(`<circle cx="${xr.toFixed(1)}" cy="${y}" r="4.2" fill="#FFFFFF" stroke="${C.silver}" stroke-width="2"/>`);
         parts.push(`<circle cx="${xl.toFixed(1)}" cy="${y}" r="4.6" fill="${hero ? C.clay : C.accent}"/>`);
@@ -282,7 +282,7 @@
     const el = document.getElementById("chart-classification");
     const pills = document.getElementById("recall-pills");
     if (pills && !pills.childElementCount) {
-      pills.innerHTML = DATA.natural_recall.map((ev) => `<span class="recall-pill">E${ev} · 20/20</span>`).join("");
+      pills.innerHTML = DATA.natural_recall.map((ev) => `<span class="recall-pill">事件 ${ev} · 召回率 100%（20/20）</span>`).join("");
     }
     if (!el) return;
 
@@ -313,9 +313,9 @@
     const groups = [
       { key: "Combined", label: "联合特征 (25维)", hero: true },
       { key: "General", label: "一般统计量 (6维)", hero: false },
-      { key: "HHT_AE", label: "HHT 能量熵 (3维)", hero: false },
-      { key: "HHT_IF", label: "HHT 频率熵 (3维)", hero: false },
-      { key: "Spectrum", label: "纯物理频谱 (10维)", hero: false },
+      { key: "HHT_AE", label: "HHT 能量样本熵", hero: false },
+      { key: "HHT_IF", label: "HHT 频率样本熵", hero: false },
+      { key: "Spectrum", label: "频谱与过零率 (10维)", hero: false },
       { key: "MFCC", label: "MFCC 样本熵 (3维)", hero: false },
     ];
 
@@ -362,10 +362,10 @@
         { lbl: "LinearSVR · 联合 25维", f: "Combined", m: "LinearSVR", hero: true },
         { lbl: "LinearSVR · 一般 6维", f: "General", m: "LinearSVR", hero: true },
         { lbl: "MLP · 联合 25维", f: "Combined", m: "MLP", hero: false },
-        { lbl: "SVM · 联合 25维", f: "Combined", m: "SVM", hero: false },
+        { lbl: "SVR · 联合 25维", f: "Combined", m: "SVM", hero: false },
         { lbl: "RF · 联合 25维", f: "Combined", m: "RF", hero: false },
         { lbl: "LS-SVM · 联合 25维", f: "Combined", m: "LS-SVM", hero: false },
-        { lbl: "SVM · 一般 6维", f: "General", m: "SVM", hero: false },
+        { lbl: "SVR · 一般 6维", f: "General", m: "SVM", hero: false },
       ];
       const x0 = 178, x1 = 544, maxV = 6.2;
       const sx = (v) => x0 + (v / maxV) * (x1 - x0);
@@ -377,7 +377,7 @@
       });
       parts.push(`<text x="${(x0 + x1) / 2}" y="338" text-anchor="middle" font-family="${FONT_SANS}" font-size="11" fill="${C.muted}">外层留一事件验证 · 事件均值 MSE（越低越好）</text>`);
       parts.push(`<rect x="10" y="20" width="640" height="86" rx="14" fill="${C.recessed}" stroke="${C.rule}"/>`);
-      parts.push(`<text x="18" y="128" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">同折其余模型对照（核方法尺度偏好分化，因此将 raw/log 选择置入内层）</text>`);
+      parts.push(`<text x="18" y="128" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">相同交叉验证划分下比较模型；幅值表示由内层验证选择</text>`);
 
       const ys = [45, 85, 152, 184, 216, 248, 280];
       rows.forEach((cfg, idx) => {
@@ -447,8 +447,8 @@
         parts.push(`<text x="${gr.x + 73}" y="333" text-anchor="middle" font-family="${FONT_MONO}" font-size="10.5" fill="${C.muted}">事件 MAE：${gr.d.raw_event_mae.toFixed(3)} → ${gr.d.log_event_mae.toFixed(3)}</text>`);
       });
 
-      parts.push(`<rect x="442" y="18" width="12" height="12" rx="4" fill="#CFD8E4"/><text x="460" y="28" font-family="${FONT_SANS}" font-size="11.5" fill="${C.body}">原值 raw</text>`);
-      parts.push(`<rect x="536" y="18" width="12" height="12" rx="4" fill="${C.clay}" opacity="0.88"/><text x="554" y="28" font-family="${FONT_SANS}" font-size="11.5" font-weight="600" fill="${C.ink}">对数 log</text>`);
+      parts.push(`<rect x="442" y="18" width="12" height="12" rx="4" fill="#CFD8E4"/><text x="460" y="28" font-family="${FONT_SANS}" font-size="11.5" fill="${C.body}">原始幅值</text>`);
+      parts.push(`<rect x="536" y="18" width="12" height="12" rx="4" fill="${C.clay}" opacity="0.88"/><text x="554" y="28" font-family="${FONT_SANS}" font-size="11.5" font-weight="600" fill="${C.ink}">对数幅值</text>`);
     }
     el.innerHTML = svgWrap(W, H, parts.join(""));
   }
@@ -463,15 +463,15 @@
       dim: 6,
       color: C.accent,
       short: "均值、标准差、正负峰值、峰度、偏度",
-      detail: "直接承载绝对幅值与冲击尖锐度；对 std / max / min 比较 raw 与 log10(|x|) 表征；置换重要性中 std (+0.508)、min_value (+0.264) 与 kurt (+0.210) 居前三。",
+      detail: "从未逐条归一化的去噪波形提取。对标准差、最大值、最小值比较原值与绝对值的常用对数；标准差、最小值与峰度的置换重要性分别为 +0.508、+0.264、+0.210。",
     },
     {
       key: "HHT",
       name: "HHT 样本熵",
       dim: 6,
       color: C.sage,
-      short: "前 3 阶 IMF 瞬时频率熵 (3) + 瞬时能量熵 (3)",
-      detail: "镜像端点 EMD + Hilbert 频率质量筛选，模板不跨缺口拼接；在震源分类中单独达 95.3%–97.3%。",
+      short: "前 3 个本征模态函数的瞬时频率与能量样本熵",
+      detail: "希尔伯特–黄变换（HHT）由经验模态分解和希尔伯特分析组成。分解前按波形标准差缩放，在端点做镜像延拓；筛选瞬时频率，只用连续有效采样点构造样本熵模板。",
     },
     {
       key: "MFCC",
@@ -479,15 +479,15 @@
       dim: 3,
       color: C.clay,
       short: "倒谱系数 c1、c9 与二阶差分 ΔΔc1 样本熵",
-      detail: "声学倒谱复杂度对照；生产未正则样本熵无定义率 13/570 = 2.28%，经有限匹配率正则化后清零。",
+      detail: "梅尔频率倒谱系数（MFCC）分支先按波形峰值归一化。本实验选取的三维样本熵特征，分类表现弱于频谱特征与过零率。570 项估计中有 13 项未平滑值无定义，加伪计数后均可计算。",
     },
     {
       key: "Spectrum",
-      name: "纯物理频谱特征",
+      name: "频谱特征与过零率",
       dim: 10,
       color: C.periwinkle,
       short: "7 频带能量占比、谱质心、主频、过零率",
-      detail: "覆盖 0–100 Hz 奈奎斯特区间；分类中纯频谱 + BP 达 95.88%（F1 0.930），回归中 0–0.5 Hz 低频占比重要性居第 4（+0.165）。",
+      detail: "频带位于 0–100 Hz 奈奎斯特频率范围内。按震源类别分层、5 折重复 3 次，BP 的准确率为 95.88%、宏平均 F1 为 0.930；0–0.5 Hz 能量占比的回归置换重要性为 +0.165。",
     },
   ];
   let activeFeatIdx = 0;
@@ -547,9 +547,9 @@
     const W = 760, H = 236;
     const parts = [];
 
-    parts.push(`<text x="16" y="22" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${C.ink}">30 dB 噪声下 HHT 熵漂移（EMD vs CEEMDAN）</text>`);
+    parts.push(`<text x="16" y="22" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${C.ink}">30 dB 信噪比下 HHT 样本熵变化</text>`);
     parts.push(`<circle cx="20" cy="40" r="4.2" fill="${C.accent}"/><text x="30" y="44" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">EMD（主流程）</text>`);
-    parts.push(`<circle cx="132" cy="40" r="4.2" fill="${C.clay}"/><text x="142" y="44" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">CEEMDAN（仅 3/5 漂移更小）</text>`);
+    parts.push(`<circle cx="132" cy="40" r="4.2" fill="${C.clay}"/><text x="142" y="44" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">CEEMDAN（3/5 波形变化更小）</text>`);
 
     const x0 = 76, x1 = 446, maxV = 0.36;
     const sx = (v) => x0 + (v / maxV) * (x1 - x0);
@@ -577,20 +577,20 @@
 
     // Right rounded panel: MFCC 2.28% -> 0%
     parts.push(`<rect x="504" y="14" width="242" height="208" rx="14" fill="${C.recessed}" stroke="${C.rule}"/>`);
-    parts.push(`<text x="522" y="39" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${C.ink}">生产 MFCC 样本熵质量</text>`);
+    parts.push(`<text x="522" y="39" font-family="${FONT_SANS}" font-size="12.5" font-weight="680" fill="${C.ink}">所选 MFCC 样本熵的计算结果</text>`);
     parts.push(`<text x="522" y="57" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">190 波形 × 3 维 = 570 项计算</text>`);
 
-    parts.push(`<text x="522" y="88" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">原始未正则无定义率</text>`);
+    parts.push(`<text x="522" y="88" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">未平滑时的无定义比例</text>`);
     parts.push(`<text x="728" y="88" text-anchor="end" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${C.clay}">2.28%</text>`);
     parts.push(`<rect x="522" y="96" width="206" height="10" rx="5" fill="#E6EBF2"/>`);
     parts.push(`<rect x="522" y="96" width="42" height="10" rx="5" fill="${C.clay}"/>`);
-    parts.push(`<text x="522" y="120" font-family="${FONT_MONO}" font-size="10" fill="${C.muted}">13 / 570 项匹配归零</text>`);
+    parts.push(`<text x="522" y="120" font-family="${FONT_MONO}" font-size="10" fill="${C.muted}">13 / 570 项延长模板匹配数为 0</text>`);
 
-    parts.push(`<text x="522" y="152" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">有限匹配率正则化后</text>`);
+    parts.push(`<text x="522" y="152" font-family="${FONT_SANS}" font-size="11" fill="${C.body}">对模板匹配计数加伪计数后</text>`);
     parts.push(`<text x="728" y="152" text-anchor="end" font-family="${FONT_MONO}" font-size="12" font-weight="700" fill="${C.accent}">0.00%</text>`);
     parts.push(`<rect x="522" y="160" width="206" height="10" rx="5" fill="${C.accentSoft}" stroke="${C.accentRing}"/>`);
-    parts.push(`<text x="522" y="184" font-family="${FONT_MONO}" font-size="10" fill="${C.accent}">−ln((A + 0.5) / (B + 1))</text>`);
-    parts.push(`<text x="522" y="203" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">570 / 570 有效 · 模板不跨缺口</text>`);
+    parts.push(`<text x="522" y="184" font-family="${FONT_MONO}" font-size="10" fill="${C.accent}">B &gt; 0：−ln((A+0.5)/(B+1))</text>`);
+    parts.push(`<text x="522" y="203" font-family="${FONT_SANS}" font-size="10.5" fill="${C.muted}">570 项可计算；前缀无匹配时仍缺失</text>`);
 
     el.innerHTML = svgWrap(W, H, parts.join(""));
   }
@@ -644,7 +644,7 @@
       parts.push(`<polygon points="${xt.toFixed(1)},${y - 5.6} ${(xt + 5.6).toFixed(1)},${y} ${xt.toFixed(1)},${y + 5.6} ${(xt - 5.6).toFixed(1)},${y}" fill="${ev.covered ? C.ink : C.clay}" stroke="#FFFFFF" stroke-width="1.2"/>`);
 
       if (!ev.covered) {
-        parts.push(`<text x="${(xt - 2).toFixed(1)}" y="${y - 9.5}" text-anchor="middle" font-family="${FONT_SANS}" font-size="9.5" font-weight="650" fill="${C.clay}">端点收缩</text>`);
+        parts.push(`<text x="${(xt - 2).toFixed(1)}" y="${y - 9.5}" text-anchor="middle" font-family="${FONT_SANS}" font-size="9.5" font-weight="650" fill="${C.clay}">区间未覆盖</text>`);
       }
       parts.push(`<text x="606" y="${y + 4}" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" fill="${rcol}">${ev.mean.toFixed(2)} / ${ev.truth.toFixed(1)}</text>`);
       parts.push(`</g>`);
@@ -675,7 +675,7 @@
       const updateReadout = (rowNode) => {
         const idx = Number(rowNode.getAttribute("data-ev-idx"));
         if (idx === 9) {
-          readout.textContent = `事件 9：预测 ${e9.prediction.toFixed(3)} · 20 台站 std ${e9.std.toFixed(3)} · 区间 [${e9.lo.toFixed(2)}, ${e9.hi.toFixed(2)}]`;
+          readout.textContent = `事件 9：预测 ${e9.prediction.toFixed(3)} · 台站预测标准差 ${e9.std.toFixed(3)} · 区间 [${e9.lo.toFixed(2)}, ${e9.hi.toFixed(2)}]`;
         } else {
           const ev = DATA.events[idx];
           readout.textContent = `事件 ${ev.event}：真值 ${ev.truth.toFixed(1)} · 预测 ${ev.mean.toFixed(3)} · 区间 [${ev.lo.toFixed(2)}, ${ev.hi.toFixed(2)}] · ${ev.covered ? "覆盖 ✓" : "未覆盖"}`;
@@ -697,13 +697,13 @@
     const W = 540, H = 250;
     const parts = [];
 
-    parts.push(`<text x="10" y="18" font-family="${FONT_SANS}" font-size="11.5" font-weight="680" fill="${C.ink}">事件块置换重要性（Δ 事件 MAE）</text>`);
+    parts.push(`<text x="10" y="18" font-family="${FONT_SANS}" font-size="11.5" font-weight="680" fill="${C.ink}">置换重要性（事件 MAE 增量）</text>`);
     const impLabels = {
-      std: "std 标准差",
-      min_value: "min_value 负峰值",
-      kurt: "kurt 峰度",
+      std: "标准差",
+      min_value: "最小值",
+      kurt: "峰度",
       "power_0_0.5Hz": "0–0.5 Hz 占比",
-      max_value: "max_value 正峰值",
+      max_value: "最大值",
       "power_2_5Hz": "2–5 Hz 占比",
     };
     const lx0 = 114, lx1 = 254, maxImp = 0.56;
@@ -719,7 +719,7 @@
     });
 
     parts.push(`<line x1="298" y1="12" x2="298" y2="238" stroke="${C.grid}"/>`);
-    parts.push(`<text x="310" y="18" font-family="${FONT_SANS}" font-size="11.5" font-weight="680" fill="${C.ink}">5 项先验 Spearman ρ (N=7)</text>`);
+    parts.push(`<text x="310" y="18" font-family="${FONT_SANS}" font-size="11.5" font-weight="680" fill="${C.ink}">斯皮尔曼秩相关（7 个事件）</text>`);
     const mechNames = {
       processed_power_integral: "滤波后平方积分",
       raw_power_integral: "原始平方积分",
@@ -759,7 +759,7 @@
     const sx = (v) => x0 + ((v - minV) / (maxV - minV)) * (x1 - x0);
     const zx = sx(0);
 
-    parts.push(`<text x="10" y="18" font-family="${FONT_SANS}" font-size="11.5" font-weight="680" fill="${C.ink}">属性消融折外 R²：拆解 0.9966 信息来源</text>`);
+    parts.push(`<text x="10" y="18" font-family="${FONT_SANS}" font-size="11.5" font-weight="680" fill="${C.ink}">水库属性消融：交叉验证 R²</text>`);
     parts.push(`<text x="496" y="18" text-anchor="middle" font-family="${FONT_SANS}" font-size="10" fill="${C.muted}">R² / MAE</text>`);
 
     [0, 0.25, 0.5, 0.75, 1.0].forEach((t) => {
@@ -780,7 +780,7 @@
       if (d.key === "Intensity") {
         parts.push(`<line x1="10" y1="127" x2="530" y2="127" stroke="${C.clayRing}" stroke-dasharray="3 3"/>`);
         parts.push(`<rect x="180" y="116.5" width="232" height="21" rx="10.5" fill="${C.claySoft}" stroke="${C.clayRing}"/>`);
-        parts.push(`<text x="296" y="130" text-anchor="middle" font-family="${FONT_SANS}" font-size="9.5" font-weight="680" fill="${C.clay}">加入与目标公式同源的“基本烈度” ↓</text>`);
+        parts.push(`<text x="296" y="130" text-anchor="middle" font-family="${FONT_SANS}" font-size="9.5" font-weight="680" fill="${C.clay}">基本烈度与由震级换算的结果一致</text>`);
       }
 
       parts.push(`<text x="${x0 - 10}" y="${y + 4}" text-anchor="end" font-family="${FONT_SANS}" font-size="10.8" font-weight="${d.key === "FullPiecewise" || d.key === "Intensity" ? "680" : "500"}" fill="${isJump ? C.ink : C.body}">${d.label}</text>`);
